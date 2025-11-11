@@ -1,0 +1,521 @@
+/**
+ * Net Dollar Retention Calculator - Light Minimalistic Theme
+ * Technology: Pure CSS, Zero Dependencies
+ * Responsive: Mobile-first design
+ * Accessibility: WCAG 2.1 AA compliant
+ */
+
+/* ============================================
+   CSS VARIABLES - Light Minimalistic Palette
+   ============================================ */
+:root {
+    /* Colors */
+    --bg-white: #ffffff;
+    --bg-light: #f8f9fa;
+    --border-light: #e9ecef;
+    --accent-blue: #4a90e2;
+    --text-dark: #1a1a1a;
+    --text-gray: #6c757d;
+    --text-light: #adb5bd;
+    --error-red: #dc3545;
+    --success-green: #28a745;
+    --warning-orange: #fd7e14;
+    --shadow-subtle: rgba(0, 0, 0, 0.08);
+
+    /* Typography */
+    --font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Helvetica', 'Arial', sans-serif;
+    --font-size-base: 16px;
+    --font-size-small: 14px;
+    --font-size-large: 18px;
+    --font-size-xlarge: 24px;
+    --line-height-base: 1.5;
+
+    /* Spacing */
+    --spacing-xs: 8px;
+    --spacing-sm: 12px;
+    --spacing-md: 16px;
+    --spacing-lg: 24px;
+    --spacing-xl: 32px;
+
+    /* Layout */
+    --border-radius: 16px;
+    --border-radius-sm: 8px;
+    --input-height: 48px;
+    --max-width: 640px;
+
+    /* Transitions */
+    --transition-speed: 0.2s;
+    --transition-easing: ease;
+}
+
+/* ============================================
+   RESET & BASE STYLES
+   ============================================ */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: var(--font-family);
+    font-size: var(--font-size-base);
+    line-height: var(--line-height-base);
+    color: var(--text-dark);
+    background-color: var(--bg-light);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* ============================================
+   DEMO PAGE WRAPPER (for standalone page)
+   ============================================ */
+.ndr-demo-wrapper {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    padding: var(--spacing-lg);
+}
+
+.ndr-demo-header {
+    text-align: center;
+    margin-bottom: var(--spacing-xl);
+}
+
+.ndr-demo-header h1 {
+    font-size: var(--font-size-xlarge);
+    font-weight: 700;
+    color: var(--text-dark);
+    margin-bottom: var(--spacing-sm);
+}
+
+.ndr-demo-subtitle {
+    font-size: var(--font-size-base);
+    color: var(--text-gray);
+}
+
+.ndr-demo-footer {
+    text-align: center;
+    margin-top: var(--spacing-xl);
+    padding-top: var(--spacing-lg);
+    color: var(--text-gray);
+    font-size: var(--font-size-small);
+}
+
+.ndr-demo-footer p {
+    margin: var(--spacing-xs) 0;
+}
+
+/* ============================================
+   CALCULATOR CONTAINER
+   ============================================ */
+.ndr-calc-container {
+    background: var(--bg-white);
+    border-radius: var(--border-radius);
+    box-shadow: 0 4px 24px var(--shadow-subtle);
+    padding: var(--spacing-lg);
+    max-width: var(--max-width);
+    margin: 0 auto;
+    width: 100%;
+}
+
+/* ============================================
+   CALCULATOR HEADER
+   ============================================ */
+.ndr-calc-header {
+    margin-bottom: var(--spacing-lg);
+    text-align: center;
+}
+
+.ndr-calc-title {
+    font-size: var(--font-size-large);
+    font-weight: 700;
+    color: var(--text-dark);
+    margin-bottom: var(--spacing-xs);
+}
+
+.ndr-calc-description {
+    font-size: var(--font-size-small);
+    color: var(--text-gray);
+}
+
+/* ============================================
+   FORM & INPUT GROUPS
+   ============================================ */
+.ndr-calc-form {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-md);
+}
+
+.ndr-calc-input-group {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-xs);
+}
+
+/* ============================================
+   LABELS
+   ============================================ */
+.ndr-calc-label {
+    font-size: var(--font-size-small);
+    font-weight: 600;
+    color: var(--text-dark);
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.ndr-calc-required {
+    color: var(--error-red);
+    font-weight: 700;
+}
+
+.ndr-calc-hint {
+    font-size: var(--font-size-small);
+    color: var(--text-gray);
+    font-style: italic;
+}
+
+/* ============================================
+   INPUTS & SELECT
+   ============================================ */
+.ndr-calc-input,
+.ndr-calc-select {
+    width: 100%;
+    min-height: var(--input-height);
+    padding: var(--spacing-sm) var(--spacing-md);
+    background-color: var(--bg-light);
+    border: 2px solid var(--border-light);
+    border-radius: var(--border-radius-sm);
+    font-size: var(--font-size-base);
+    font-family: var(--font-family);
+    color: var(--text-dark);
+    transition: border-color var(--transition-speed) var(--transition-easing),
+                box-shadow var(--transition-speed) var(--transition-easing);
+}
+
+.ndr-calc-input::placeholder {
+    color: var(--text-light);
+}
+
+/* Focus State */
+.ndr-calc-input:focus,
+.ndr-calc-select:focus {
+    outline: none;
+    border-color: var(--accent-blue);
+    box-shadow: 0 0 0 3px rgba(74, 144, 226, 0.1);
+}
+
+/* Focus Visible (keyboard navigation) */
+.ndr-calc-input:focus-visible,
+.ndr-calc-select:focus-visible {
+    outline: 2px solid var(--accent-blue);
+    outline-offset: 2px;
+}
+
+/* Hover State */
+.ndr-calc-input:hover:not(:focus),
+.ndr-calc-select:hover:not(:focus) {
+    border-color: var(--text-light);
+}
+
+/* Invalid State */
+.ndr-calc-input:invalid:not(:placeholder-shown) {
+    border-color: var(--error-red);
+}
+
+/* Select Arrow */
+.ndr-calc-select {
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%236c757d' d='M1.41 0L6 4.58 10.59 0 12 1.41l-6 6-6-6z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right var(--spacing-md) center;
+    padding-right: var(--spacing-xl);
+    cursor: pointer;
+}
+
+/* ============================================
+   ERROR DISPLAY
+   ============================================ */
+.ndr-calc-error {
+    display: none;
+    padding: var(--spacing-sm) var(--spacing-md);
+    background-color: rgba(220, 53, 69, 0.1);
+    border-left: 4px solid var(--error-red);
+    border-radius: var(--border-radius-sm);
+    color: var(--error-red);
+    font-size: var(--font-size-small);
+    font-weight: 600;
+    margin-top: var(--spacing-md);
+}
+
+.ndr-calc-error:not(:empty) {
+    display: block;
+}
+
+/* ============================================
+   RESULT DISPLAY
+   ============================================ */
+.ndr-calc-result {
+    margin-top: var(--spacing-lg);
+    padding: var(--spacing-lg);
+    background-color: var(--bg-light);
+    border-radius: var(--border-radius-sm);
+    text-align: center;
+    min-height: 120px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--spacing-sm);
+}
+
+.ndr-calc-result-placeholder {
+    color: var(--text-gray);
+    font-size: var(--font-size-base);
+}
+
+.ndr-calc-result-value {
+    font-size: 48px;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.ndr-calc-result-label {
+    font-size: var(--font-size-small);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--text-gray);
+}
+
+.ndr-calc-result-interpretation {
+    font-size: var(--font-size-base);
+    font-weight: 500;
+    margin-top: var(--spacing-xs);
+}
+
+/* Result Color Coding */
+.ndr-calc-result--excellent .ndr-calc-result-value {
+    color: var(--success-green);
+}
+
+.ndr-calc-result--good .ndr-calc-result-value {
+    color: var(--success-green);
+}
+
+.ndr-calc-result--warning .ndr-calc-result-value {
+    color: var(--warning-orange);
+}
+
+.ndr-calc-result--critical .ndr-calc-result-value {
+    color: var(--error-red);
+}
+
+/* ============================================
+   INFO SECTION (Expandable Details)
+   ============================================ */
+.ndr-calc-info {
+    margin-top: var(--spacing-lg);
+    padding: var(--spacing-md);
+    background-color: var(--bg-light);
+    border-radius: var(--border-radius-sm);
+    border: 1px solid var(--border-light);
+}
+
+.ndr-calc-info-summary {
+    font-size: var(--font-size-base);
+    font-weight: 600;
+    color: var(--accent-blue);
+    cursor: pointer;
+    list-style: none;
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-xs);
+    padding: var(--spacing-xs);
+    transition: color var(--transition-speed) var(--transition-easing);
+}
+
+.ndr-calc-info-summary:hover {
+    color: #3a7bc8;
+}
+
+.ndr-calc-info-summary:focus-visible {
+    outline: 2px solid var(--accent-blue);
+    outline-offset: 2px;
+    border-radius: 4px;
+}
+
+/* Remove default marker */
+.ndr-calc-info-summary::-webkit-details-marker {
+    display: none;
+}
+
+.ndr-calc-info-icon {
+    font-size: var(--font-size-large);
+}
+
+.ndr-calc-info-content {
+    margin-top: var(--spacing-md);
+    padding-top: var(--spacing-md);
+    border-top: 1px solid var(--border-light);
+}
+
+.ndr-calc-info-title {
+    font-size: var(--font-size-base);
+    font-weight: 700;
+    color: var(--text-dark);
+    margin-top: var(--spacing-md);
+    margin-bottom: var(--spacing-sm);
+}
+
+.ndr-calc-info-title:first-child {
+    margin-top: 0;
+}
+
+.ndr-calc-formula {
+    padding: var(--spacing-md);
+    background-color: var(--bg-white);
+    border-radius: var(--border-radius-sm);
+    border: 1px solid var(--border-light);
+    font-family: 'Courier New', monospace;
+    font-size: var(--font-size-small);
+    color: var(--text-dark);
+    overflow-x: auto;
+}
+
+.ndr-calc-info-list {
+    list-style: none;
+    margin: var(--spacing-sm) 0;
+}
+
+.ndr-calc-info-list li {
+    padding: var(--spacing-xs) 0;
+    color: var(--text-dark);
+    font-size: var(--font-size-small);
+}
+
+.ndr-calc-example {
+    padding: var(--spacing-md);
+    background-color: var(--bg-white);
+    border-radius: var(--border-radius-sm);
+    border: 1px solid var(--border-light);
+}
+
+.ndr-calc-example p {
+    margin: var(--spacing-xs) 0;
+    font-size: var(--font-size-small);
+    color: var(--text-gray);
+}
+
+.ndr-calc-example-result {
+    margin-top: var(--spacing-sm);
+    padding-top: var(--spacing-sm);
+    border-top: 1px solid var(--border-light);
+    color: var(--text-dark);
+}
+
+.ndr-calc-example-interpretation {
+    color: var(--success-green);
+    font-weight: 600;
+}
+
+/* ============================================
+   RESPONSIVE DESIGN - Tablet (768px+)
+   ============================================ */
+@media (min-width: 768px) {
+    .ndr-demo-wrapper {
+        padding: var(--spacing-xl);
+    }
+
+    .ndr-calc-container {
+        padding: var(--spacing-xl);
+    }
+
+    .ndr-calc-header {
+        margin-bottom: var(--spacing-xl);
+    }
+
+    .ndr-calc-title {
+        font-size: var(--font-size-xlarge);
+    }
+
+    .ndr-calc-description {
+        font-size: var(--font-size-base);
+    }
+
+    /* Two-column layout for inputs */
+    .ndr-calc-form {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: var(--spacing-lg);
+    }
+
+    /* Currency selector spans full width */
+    .ndr-calc-form > .ndr-calc-input-group:first-child {
+        grid-column: 1 / -1;
+    }
+}
+
+/* ============================================
+   RESPONSIVE DESIGN - Desktop (1024px+)
+   ============================================ */
+@media (min-width: 1024px) {
+    .ndr-calc-result-value {
+        font-size: 56px;
+    }
+}
+
+/* ============================================
+   ACCESSIBILITY - Reduced Motion
+   ============================================ */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+/* ============================================
+   ACCESSIBILITY - High Contrast
+   ============================================ */
+@media (prefers-contrast: high) {
+    :root {
+        --border-light: #666666;
+        --text-gray: #333333;
+    }
+
+    .ndr-calc-input,
+    .ndr-calc-select {
+        border-width: 3px;
+    }
+
+    .ndr-calc-input:focus,
+    .ndr-calc-select:focus {
+        border-width: 3px;
+    }
+}
+
+/* ============================================
+   PRINT STYLES
+   ============================================ */
+@media print {
+    .ndr-demo-header,
+    .ndr-demo-footer {
+        display: none;
+    }
+
+    .ndr-calc-container {
+        box-shadow: none;
+        border: 1px solid var(--border-light);
+    }
+
+    .ndr-calc-info[open] {
+        border: 1px solid var(--border-light);
+    }
+}
